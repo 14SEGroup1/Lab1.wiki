@@ -1,4 +1,3 @@
-Welcome to the Lab1 wiki!
 
 # Lab1 项目文档
 
