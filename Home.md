@@ -27,6 +27,14 @@
 解决方法：  
 模仿咖啡店店员的订单机，我们创建了新类OrderMachine，将原有main函数的创建订单，加入配料和尚未体现功能的getDescription方法放入新类。从而提高了代码可读性，使结构更清晰。在main函数中保留了字符串处理功能，遇到非法输入可以直接退出。  
 
+3.简化getDescription过程：  
+
+项目代码中的getDescription函数存在错误，在增加配料时不能将配料名接在原有description后面，并且获取一个订单的description过程过于繁琐，需要进行一系列的类型转换。  
+
+解决方法：
+每个订单都是一个Beverage对象，而且每个对象都只有一条对应的description。因此我们将stringdescription改为Beverage对象的成员，且不被子类覆盖，每当我们需要获取订单的description时，只需（如有必要）将订单转换为Beverage对象，然后调用Beverage对象的getDescription方法即可。  
+
+
 在debug阶段，测试同学在TeaTest类和CoffeeTest类中对所有类型和所有尺寸的茶/咖啡饮料的cost方法和getDescription方法进行了测试，在此之后以Espresso和GreenTea为例对所有可以加入的配料所带来的花费改变和Description改变进行了测试。  
 
 在此期间发现了一些源代码的细微错误：如一个类的getDescription方法存在拼写错误，还有一处”espresso“字符串存在拼写错误。体现了单元测试相比于手动测试的全面性。  
