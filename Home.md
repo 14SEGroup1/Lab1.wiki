@@ -31,7 +31,7 @@
 
 项目代码中的getDescription函数存在错误，在增加配料时不能将配料名接在原有description后面，并且获取一个订单的description过程过于繁琐，需要进行一系列的类型转换。  
 
-解决方法：
+解决方法：  
 每个订单都是一个Beverage对象，而且每个对象都只有一条对应的description。因此我们将stringdescription改为Beverage对象的成员，且不被子类覆盖，每当我们需要获取订单的description时，只需（如有必要）将订单转换为Beverage对象，然后调用Beverage对象的getDescription方法即可。  
 
 
